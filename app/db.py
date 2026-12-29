@@ -4,16 +4,15 @@ from contextlib import contextmanager
 
 
 def get_db_path():
-    return os.getenv("DATABASE_URL", "sqlite:///./data/watchagent.db").replace("sqlite:///./", "")
+    path = os.getenv("DATABASE_URL", "sqlite:///./data/watchagent.db").replace("sqlite:///./", "")
+    if os.getenv("VERCEL") or os.path.exists("/var/task"):
+        return "/tmp/watchagent.db"
+    return path
 
 
 @contextmanager
 def db():
     path = get_db_path()
-    
-    if os.getenv("VERCEL"):
-    path = "/tmp/" + os.path.basename(path)
-    
     os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
 
     conn = sqlite3.connect(path)
@@ -91,8 +90,10 @@ def _fetch_records(table, city=None, limit=50):
 
         return [dict(r) for r in rows]
 
+
 def get_readings(city=None, limit=50):
     return _fetch_records("readings", city, limit)
+
 
 def get_events(city=None, limit=50):
     return _fetch_records("events", city, limit)
@@ -104,8 +105,10 @@ def _count_records(table):
             f"SELECT COUNT(*) FROM {table}"
         ).fetchone()[0]
 
+
 def count_readings():
     return _count_records("readings")
+
 
 def count_events():
     return _count_records("events")

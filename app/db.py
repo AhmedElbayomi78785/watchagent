@@ -10,6 +10,10 @@ def get_db_path():
 @contextmanager
 def db():
     path = get_db_path()
+    
+    if os.getenv("VERCEL"):
+    path = "/tmp/" + os.path.basename(path)
+    
     os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
 
     conn = sqlite3.connect(path)

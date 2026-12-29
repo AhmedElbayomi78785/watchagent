@@ -5,6 +5,7 @@ For this project I built a weather monitoring service that keeps an eye on three
 Canadian cities: Ottawa, Toronto, and Vancouver. Every 5 minutes it fetches live
 weather data, saves it to a database, and checks if anything unusual happened like
 a storm or extreme cold. Everything is available through a simple API.
+*This project was used for an interview. I was given 11 days to complete it*
 
 ## Architecture
 
